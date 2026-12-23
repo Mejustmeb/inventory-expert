@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen Inventory Expert</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Kitchen Inventory Expert</p>
+      <h1>My Kitchen Demo</h1>
+    </div>
+    <div id="accountActions" class="account-actions">
+      <button id="logoutBtn" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="authPanel" class="panel">
+      <h2>Demo account</h2>
+      <div class="auth-grid">
+        <label>Email <input id="emailInput" type="email" placeholder="you@example.com"></label>
+        <label>Password <input id="passwordInput" type="password" placeholder="At least 6 characters"></label>
+      </div>
+      <div class="row">
+        <button id="registerBtn" type="button">Register</button>
+        <button id="loginBtn" type="button">Log in</button>
+      </div>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="toolbar">
+        <button id="exportCsvBtn" type="button">Export CSV</button>
+        <button id="exportJsonBtn" type="button">Export JSON</button>
+        <button id="backupBtn" type="button">Download Backup</button>
+        <label class="restore-button">Restore Backup<input id="restoreInput" type="file" accept=".zip,application/zip" hidden></label>
+      </div>
+
+      <section id="kitchenSetup" class="panel">
+        <h2>Kitchen setup</h2>
+        <div id="kitchenStatus"></div>
+        <div id="zoneSetup" class="row">
+          <label>Zone type
+            <select id="zoneKind">
+              <option value="pantry">Pantry</option>
+              <option value="drawer">Drawer</option>
+              <option value="counter">Counter</option>
+            </select>
+          </label>
+          <label>Zone name <input id="zoneName" placeholder="Pantry 1"></label>
+          <button id="createZoneBtn" type="button">Create zone</button>
+        </div>
+      </div>
+
+      <section id="layoutPanel" class="panel" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Snap -> layout -> final</p>
+            <h2 id="zoneTitle">Kitchen zone</h2>
+          </div>
+          <div class="row">
+            <label>Before photo<input id="beforePhotoInput" type="file" accept="image/*"></label>
+            <label>Final stocked photo<input id="finalPhotoInput" type="file" accept="image/*"></label>
+          </div>
+        </div>
+
+        <div class="layout-grid">
+          <div class="canvas-shell">
+            <canvas id="layoutCanvas" width="720" height="500" aria-label="Editable kitchen layout"></canvas>
+          </div>
+          <aside class="layout-tools">
+            <h3>Layout tools</h3>
+            <button id="autoDrawBtn" type="button">Suggest Auto-Draw</button>
+            <button id="addShelfBtn" type="button">Add Shelf / Drawer</button>
+            <button id="deleteBoxBtn" type="button">Delete Selected</button>
+            <p class="hint">Drag a box to move it. Drag the lower-right handle to resize.</p>
+            <button id="saveLayoutBtn" type="button">Save Layout Alpha</button>
+          </aside>
+        </div>
+
+        <div id="photoStatus" class="status"></div>
+      </section>
+
+      <section id="itemPanel" class="panel" hidden>
+        <div class="section-head">
+          <h2>Add kitchen item</h2>
+          <span id="reorderBadge" class="badge">Reorder: 0</span>
+        </div>
+        <div class="item-entry">
+          <label>Item name <input id="itemName" placeholder="Canned tomatoes"></label>
+          <label>Format
+            <select id="itemFormat">
+              <option value="count">Countable</option>
+              <option value="fill">Pantry / spice fill</option>
+            </select>
+          </label>
+          <label id="quantityLabel">Quantity <input id="itemQuantity" type="number" min="0" value="1"></label>
+          <label id="fillLabel" hidden>Fill level
+            <select id="fillLevel">
+              <option value="F">F - Full</option>
+              <option value="3/4">3/4</option>
+              <option value="1/2">1/2</option>
+              <option value="1/4">1/4 - Reorder</option>
+              <option value="low">Low - Reorder</option>
+            </select>
+          </label>
+          <label>Placement slot <input id="slotCode" placeholder="PANTRY-S1"></label>
+          <button id="addItemBtn" type="button">Add item</button>
+        </div>
+        <p id="placementSuggestion" class="placement"></p>
+        <div class="item-columns">
+          <div>
+            <h3>Items</h3>
+            <div id="itemList" class="item-list"></div>
+          </div>
+          <div>
+            <h3>Reorder list</h3>
+            <div id="reorderList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div id="statusMsg" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
